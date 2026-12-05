@@ -1,4 +1,4 @@
-# 🚗 Autonomous IoT Vehicle Black Box & Event Data Recorder (EDR)
+# Autonomous IoT Vehicle Black Box & Event Data Recorder (EDR)
 
 [![CI](https://github.com/krithikkrish/vehicle-blackbox/actions/workflows/ci.yml/badge.svg)](https://github.com/krithikkrish/vehicle-blackbox/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
@@ -12,29 +12,30 @@
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [Executive Summary](#-executive-summary)
-- [System Architecture](#-system-architecture)
-- [Key Features](#-key-features)
-- [Hardware & Pinout Specifications](#-hardware--pinout-specifications)
-- [Repository Structure](#-repository-structure)
-- [Getting Started](#-getting-started)
+- [Executive Summary](#executive-summary)
+- [System Architecture](#system-architecture)
+- [Key Features](#key-features)
+- [Hardware & Pinout Specifications](#hardware--pinout-specifications)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Installation](#installation)
   - [Environment Configuration](#environment-configuration)
-- [Execution & Operating Modes](#-execution--operating-modes)
+- [Execution & Operating Modes](#execution--operating-modes)
   - [1. Web Dashboard Mode](#1-web-dashboard-mode-default)
   - [2. Headless CLI Mode](#2-headless-cli-mode)
   - [Operational Modes Matrix](#operational-modes-matrix)
-- [REST API Reference](#-rest-api-reference)
-- [Sensor Calibration & Diagnostics Suite](#-sensor-calibration--diagnostics-suite)
-- [Production Deployment (systemd)](#-production-deployment-systemd)
-- [Supplementary Documentation](#-supplementary-documentation)
+- [REST API Reference](#rest-api-reference)
+- [Sensor Calibration & Diagnostics Suite](#sensor-calibration--diagnostics-suite)
+- [Production Deployment (systemd)](#production-deployment-systemd)
+- [Supplementary Documentation](#supplementary-documentation)
+- [License](#license)
 
 ---
 
-## 🌟 Executive Summary
+## Executive Summary
 
 Post-accident forensic investigation and emergency dispatch often suffer from critical informational blind spots:
 1. **Critical Pre-Crash Data Gap:** Without objective telemetry, it is nearly impossible to verify speed, driver intoxication, cabin conditions, or trajectory leading up to an impact for insurance audits.
@@ -45,7 +46,7 @@ This project delivers an open, production-ready IoT Black Box that records senso
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
                                   ┌────────────────────────────────────────────────────────┐
@@ -90,7 +91,7 @@ This project delivers an open, production-ready IoT Black Box that records senso
 
 ---
 
-## ⚡ Key Features
+## Key Features
 
 - **Multi-Sensor 10Hz Telemetry:** Concurrent threaded acquisition polls speed, impact, cabin temperature, alcohol vapor concentration, and satellite positioning.
 - **Fail-Safe Dual-Storage Engine:**
@@ -111,7 +112,7 @@ This project delivers an open, production-ready IoT Black Box that records senso
 
 ---
 
-## 🔌 Hardware & Pinout Specifications
+## Hardware & Pinout Specifications
 
 | Component | Function | Interface / Protocol | Pi Pin # | GPIO (BCM) | Operating Voltage |
 |:---|:---|:---|:---:|:---:|:---:|
@@ -125,18 +126,24 @@ This project delivers an open, production-ready IoT Black Box that records senso
 | **SIM800L GSM** | Emergency Cellular SMS Alerts | UART via USB-TTL (`/dev/ttyUSB0`)| USB Port | — | External 4.0V–4.2V (2A burst) |
 | **L298N Motor Driver** | Dual DC Motor Speed & Direction | GPIO & PWM (ENA/IN1/IN2/IN3/IN4/ENB) | Pin 13, 16, 18, 22, 32, 33 | GPIO 27, 23, 24, 25, 12, 13 | 7.4V–12V External Battery |
 
-> 📖 *For complete schematics, breadboard diagrams, and common grounding rules, refer to [**PIN_CONFIGURATION.md**](PIN_CONFIGURATION.md).*
+> *For complete schematics, breadboard diagrams, and common grounding rules, refer to [**PIN_CONFIGURATION.md**](PIN_CONFIGURATION.md).*
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 vehicle-blackbox/
+├── .github/
+│   ├── ISSUE_TEMPLATE/      # Bug report and feature request templates
+│   └── workflows/ci.yml     # Automated GitHub Actions CI pipeline
 ├── .env.example             # Configuration template (phone number, port, modes)
 ├── .gitignore               # Clean ignore rules (caches, local logs, OS artifacts)
+├── CONTRIBUTING.md          # Contribution and testing guidelines
+├── LICENSE                  # MIT License
 ├── PIN_CONFIGURATION.md     # Comprehensive hardware wiring & pinout diagrams
 ├── README.md                # System documentation & technical overview
+├── SECURITY.md              # Security and credential handling policy
 ├── SETUP_GUIDE.md           # Step-by-step assembly and hardware setup walkthrough
 ├── Vehicle_Black_Box_Report.md # Formal technical research report and documentation
 ├── alert_dispatcher.py      # SIM800L GSM serial driver and emergency SMS composer
@@ -177,17 +184,18 @@ vehicle-blackbox/
     ├── test_motors.py       # L298N dual H-bridge motor driver diagnostic & speed ramp test
     ├── test_mq3.py          # MQ-3 analog voltage & alcohol threshold validation
     ├── test_temperature.py  # Temperature sensor reading & calibration test
+    ├── test_unit.py         # Automated unit test suite (hardware-independent)
     └── test_vibration.py    # SW-420 hit accumulator & vibration window tester
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - **Hardware:** Raspberry Pi 4B (Raspberry Pi OS Lite or Desktop, 32-bit or 64-bit)
-- **Software:** Python 3.9+ with `pip` and `python3-venv`
+- **Software:** Python 3.10+ with `pip` and `python3-venv`
 - **Interfaces:** I²C and Serial enabled via `raspi-config`:
   ```bash
   sudo raspi-config
@@ -239,7 +247,7 @@ PORT=5000
 
 ---
 
-## 💻 Execution & Operating Modes
+## Execution & Operating Modes
 
 The system can run either as an **Interactive Web Dashboard** or as a **Lightweight Headless CLI**, supporting three tailored hardware profiles to accommodate available sensors and avoid UART serial contention.
 
@@ -318,7 +326,7 @@ python3 scripts/bt_car.py --cli
 
 ---
 
-## 📡 REST API Reference
+## REST API Reference
 
 The web dashboard polls these internal endpoints, which can also be utilized for external fleet management integration:
 
@@ -357,7 +365,7 @@ The web dashboard polls these internal endpoints, which can also be utilized for
 
 ---
 
-## 🧪 Sensor Calibration & Diagnostics Suite
+## Sensor Calibration & Diagnostics Suite
 
 The `tests/` directory provides an automated unit test suite along with standalone diagnostic scripts to independently verify hardware wiring and calibrate thresholds before full deployment:
 
@@ -392,7 +400,7 @@ python3 tests/test_motors.py
 
 ---
 
-## ⚙️ Production Deployment (systemd)
+## Production Deployment (systemd)
 
 To ensure the black box runs reliably on system boot and auto-restarts upon failure, a systemd service unit [`blackbox.service`](blackbox.service) is included.
 
@@ -419,7 +427,7 @@ To ensure the black box runs reliably on system boot and auto-restarts upon fail
 
 ---
 
-## 📚 Supplementary Documentation
+## Supplementary Documentation
 
 - [**SETUP_GUIDE.md**](SETUP_GUIDE.md) — Step-by-step physical assembly, breadboard wiring, and sensor verification guide.
 - [**PIN_CONFIGURATION.md**](PIN_CONFIGURATION.md) — Pinout tables, GPIO channel assignments, and hardware diagrams.
@@ -427,6 +435,6 @@ To ensure the black box runs reliably on system boot and auto-restarts upon fail
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
